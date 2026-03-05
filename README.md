@@ -34,7 +34,7 @@ Atualmente faço o curso de Desenvolvimento Web pela Afesu Veleiros.
 - excel 
 - AI 900
 - AZ 500
-
+- power bi
   
 
 ## 🔧 Projeto
@@ -54,3 +54,4 @@ Atualmente faço o curso de Desenvolvimento Web pela Afesu Veleiros.
 ⭐ Aprendendo um pouco mais todos os dias.
 
 https://github.com/MarianneReboucas
+marianneconceicao10@gmail.com
