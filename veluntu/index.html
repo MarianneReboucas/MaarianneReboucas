@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELUNTU — Documentação Cultural & Experiências pelo Continente Africano</title>
+  
+  <meta name="description" content="Plataforma de descoberta cultural, narrativa e expedições sofisticadas pelo continente africano. Foco em África do Sul, Egito e Madagascar.">
+  <meta name="theme-color" content="#FAF9F6">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>V</text></svg>">
+  
+  <!-- CSS Module Files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/fullmap.css">
+  <link rel="stylesheet" href="css/affinity.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/pwaNav.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Offline Status Banner -->
+  <div class="offline-banner" id="offlineBanner">
+    &bull; Você está navegando em modo offline. O acervo salvo no seu Caderno Veluntu permanece disponível.
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item active" data-route="explorar">
+      <svg class="bottom-nav-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke-width="1.8"/>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/>
+      </svg>
+      <span>Explorar</span>
+    </a>
+
+    <a href="mapa.html" class="bottom-nav-item" data-route="mapa">
+      <svg class="bottom-nav-icon" viewBox="0 0 24 24">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+        <line x1="8" y1="2" x2="8" y2="18"/>
+        <line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+      <span>Mapa</span>
+    </a>
+
+    <button class="bottom-nav-item" data-route="jornada" onclick="openJournalModal('journey')">
+      <svg class="bottom-nav-icon" viewBox="0 0 24 24">
+        <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Jornada</span>
+    </button>
+
+    <button class="bottom-nav-item" data-route="colecao" onclick="openJournalModal('collection')">
+      <svg class="bottom-nav-icon" viewBox="0 0 24 24">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Coleção</span>
+    </button>
+  </nav>
+
+  <!-- Floating Journal Launcher Button -->
+  <button class="floating-journal-btn" onclick="openJournalModal('collection')" aria-label="Abrir Coleção PWA">
+    <span>Minha Coleção</span>
+    <span class="journal-badge-count collection-counter-badge">0</span>
+  </button>
+
+  <!-- Desktop Header Navigation -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="brand-logo">
+        <span class="brand-title">VELUNTU</span>
+        <span class="brand-subtitle">Continente &amp; Memória</span>
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="#continente" class="nav-link active">O Continente</a>
+        <a href="#descubra" class="nav-link">O que combina com você?</a>
+        <a href="mapa.html" class="nav-link">Mapa Interativo</a>
+        <a href="javascript:void(0)" class="nav-link" onclick="openJournalModal('collection')">
+          Coleção &amp; Jornada (<span class="collection-counter-badge">0</span>)
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="pwa-badge">
+          <span class="pwa-dot"></span>
+          <span>PWA ATIVO</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <span class="mono-meta" style="margin-top: 10px;">NAVEGAÇÃO EDITORIAL</span>
+    <div class="mobile-nav-links">
+      <a href="#continente" class="mobile-nav-item">
+        O Continente <span>01</span>
+      </a>
+      <a href="#descubra" class="mobile-nav-item">
+        O que combina com você? <span>02</span>
+      </a>
+      <a href="mapa.html" class="mobile-nav-item">
+        Mapa Interativo <span>03</span>
+      </a>
+      <a href="javascript:void(0)" class="mobile-nav-item" onclick="openJournalModal('collection')">
+        Minha Coleção <span>04</span>
+      </a>
+      <a href="javascript:void(0)" class="mobile-nav-item" onclick="openJournalModal('journey')">
+        Minha Jornada <span>05</span>
+      </a>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 30px; border-top: 1px solid var(--border-light);">
+      <span class="mono-meta">POSIÇÃO ATUAL</span>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 6px;">
+        África do Sul • Egito • Madagascar
+      </p>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO EDITORIAL COVER -->
+    <section class="hero" id="continente">
+      <div class="container">
+        <!-- HIERARCHY TRAIL BREADCRUMB -->
+        <nav class="hierarchy-trail" aria-label="Hierarquia de Exploração">
+          <span class="hierarchy-trail-item active">África</span>
+          <span class="hierarchy-trail-sep">&rarr;</span>
+          <span class="hierarchy-trail-item">3 Territórios Finais</span>
+          <span class="hierarchy-trail-sep">&rarr;</span>
+          <span class="hierarchy-trail-item">6 Eixos Temáticos</span>
+          <span class="hierarchy-trail-sep">&rarr;</span>
+          <span class="hierarchy-trail-item">Acervo PWA</span>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-coords">
+              <span class="editorial-tag">Documentação &amp; Território</span>
+              <span class="mono-meta">30.3794° N, 18.4241° E</span>
+            </div>
+
+            <h1 class="hero-title">
+              O continente não é um destino. <em>É uma conversa com o tempo.</em>
+            </h1>
+
+            <p class="hero-intro drop-cap">
+              A Veluntu aproxima você das narrativas, da arquitetura vernacular e dos ritmos naturais da África. Uma plataforma de descoberta projetada para alimentar a curiosidade cultural, o respeito pelo território e o desejo de imersão autêntica.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#descubra" class="btn-editorial">
+                O que combina com você? &darr;
+              </a>
+              <button class="btn-editorial-secondary" onclick="openJournalModal('collection')">
+                Ver Minha Coleção PWA
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual-frame">
+            <img class="hero-image-placeholder" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop" alt="Paisagem de savana e luz natural no continente africano" loading="lazy" />
+            <div class="hero-caption">
+              <div>
+                <span class="mono-meta" style="color: #DDD9D0;">EXPEDIÇÃO N° 01</span>
+                <h3 class="hero-caption-title">Savana &amp; Luz de Outono</h3>
+              </div>
+              <span class="mono-meta" style="color: #DDD9D0;">FOGO &amp; TERRA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DA HIERARQUIA EDITORIAL DE EXPLORAÇÃO -->
+    <section style="padding: var(--space-xl) 0; background: var(--bg-secondary); border-bottom: 1px solid var(--border-light);">
+      <div class="container">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="editorial-tag">Navegação em Profundidade</span>
+          <h2>A Arquitetura da sua Descoberta</h2>
+          <p style="color: var(--text-secondary); max-width: 620px;">
+            Construímos a Veluntu sob uma hierarquia visual intuitiva para conduzir seu olhar da imensidão continental até a particularidade de cada registro.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: var(--space-md);">
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">01. CONTINENTE</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">África</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Visão Geral</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">02. TERRITÓRIO</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">País</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Egito • África do Sul • Madagascar</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">03. FILTRO</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">Interesse</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">6 Eixos Culturais</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">04. IMERSÃO</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">Experiência</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Expedições de Campo</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">05. GEOGRAFIA</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">Local</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Coordenadas Exatas</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">06. REGISTRO</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">Coleção</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Acervo Offline</span>
+          </div>
+
+          <div style="background: var(--bg-card); padding: 16px; border: 1px solid var(--border-medium); border-radius: 4px;">
+            <span class="mono-meta">07. ROTEIRO</span>
+            <strong style="display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-top: 4px;">Jornada</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Sequência Visual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA INTERATIVA "O QUE COMBINA COM VOCÊ?" -->
+    <section class="affinity-section" id="descubra">
+      <div class="container">
+        <div class="affinity-header">
+          <span class="editorial-tag">Ferramenta de Curadoria Personalizada</span>
+          <h2>O que combina com você?</h2>
+          <p>
+            Selecione até 3 experiências ou áreas que deseja encontrar em sua jornada. Nosso sistema reorganizará instantaneamente vivências da África do Sul, Egito e Madagascar sob medida para o seu perfil de exploração.
+          </p>
+        </div>
+
+        <div id="affinityPillsContainer" class="affinity-pills-grid"></div>
+        <div id="affinityFeedbackMsg" class="affinity-feedback-msg"></div>
+
+        <div class="affinity-summary-bar">
+          <div id="affinitySelectedBadge" class="mono-meta" style="color: var(--text-primary);">
+            Curadoria Ativa
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span id="affinityResultsCounter" class="mono-meta">0 EXPERIÊNCIAS ENCONTRADAS</span>
+            <button id="resetAffinityBtn" class="btn-editorial-secondary" style="padding: 4px 10px; font-size: 0.68rem;">
+              Limpar Seleção
+            </button>
+          </div>
+        </div>
+
+        <div id="affinityResultsGrid" class="affinity-results-grid"></div>
+      </div>
+    </section>
+
+    <!-- MAPA ESTILIZADO INTERATIVO & QUADRO VISUAL DE PAÍSES -->
+    <section class="map-section section-padding" id="mapa">
+      <div class="container">
+        <div class="map-section-header">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <span class="editorial-tag">Navegação Cartográfica</span>
+              <h2>Destinos em Destaque Inicial</h2>
+            </div>
+            <a href="mapa.html" class="btn-editorial-secondary">
+              Abrir Laboratório Cartográfico em Tela Cheia &rarr;
+            </a>
+          </div>
+          <p style="margin-top: 8px;">
+            Toque nos pontos de interesse ou alterne pelos eixos temáticos para revelar a síntese visual e geográfica de cada território.
+          </p>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-wrapper">
+            <div class="map-controls">
+              <button class="map-filter-btn active" data-country="all">Todos os Três</button>
+              <button class="map-filter-btn" data-country="egito">Egito</button>
+              <button class="map-filter-btn" data-country="africa-do-sul">África do Sul</button>
+              <button class="map-filter-btn" data-country="madagascar">Madagascar</button>
+            </div>
+
+            <svg class="africa-svg" viewBox="0 0 520 540" xmlns="http://www.w3.org/2000/svg">
+              <!-- Geographically Accurate Main Continental Landmass of Africa -->
+              <path class="country-path" d="M 120 50 C 140 45, 170 52, 200 48 C 230 45, 270 55, 300 50 C 330 45, 350 48, 370 42 C 375 45, 385 45, 390 55 C 392 65, 385 75, 382 85 C 385 92, 395 95, 400 90 C 405 85, 408 75, 412 80 C 410 92, 395 105, 385 120 C 380 135, 395 150, 410 160 C 420 165, 435 170, 440 180 C 445 190, 430 200, 410 215 C 395 230, 390 250, 385 270 C 380 290, 370 310, 355 330 C 345 350, 340 370, 325 390 C 310 410, 290 440, 275 465 C 265 480, 250 500, 235 512 C 225 520, 215 520, 205 510 C 190 495, 180 475, 175 455 C 170 435, 160 410, 150 385 C 140 360, 125 335, 105 320 C 85 305, 65 295, 60 275 C 55 255, 75 240, 95 235 C 115 230, 135 220, 140 205 C 145 190, 130 180, 110 175 C 90 170, 70 160, 55 145 C 45 130, 50 110, 65 95 C 80 80, 100 65, 120 50 Z" />
+
+              <!-- Geographically Correct EGITO (North East Corner + Sinai Peninsula) -->
+              <path class="country-path featured active" data-country="egito" d="M 325 48 C 350 46, 370 42, 390 55 C 392 65, 385 75, 382 85 C 385 92, 395 95, 400 90 C 405 85, 408 75, 412 80 C 405 92, 385 105, 370 108 C 345 110, 325 105, 325 48 Z" />
+
+              <!-- Geographically Correct ÁFRICA DO SUL (Southern Extremity) -->
+              <path class="country-path featured" data-country="africa-do-sul" d="M 175 455 C 180 475, 190 495, 205 510 C 215 520, 225 520, 235 512 C 250 500, 265 480, 275 465 C 285 450, 290 440, 280 435 C 240 430, 200 435, 175 455 Z" />
+
+              <!-- Geographically Correct MADAGASCAR (Clearly Separated off Mozambique Channel) -->
+              <path class="country-path featured" data-country="madagascar" d="M 418 315 C 432 300, 442 325, 438 365 C 432 405, 415 422, 405 405 C 400 375, 408 340, 418 315 Z" />
+
+              <!-- Discrete Minimalist Interactive Country Pins & Labels -->
+              <!-- Egito Marker -->
+              <g class="country-pin active" data-country="egito" transform="translate(355, 75)">
+                <circle class="pin-halo" r="9" fill="none" stroke="#141414" stroke-width="0.7" opacity="0.3" />
+                <circle class="pin-outer" r="5.5" fill="none" stroke="#141414" stroke-width="0.8" opacity="0.5" />
+                <circle class="pin-dot" r="3" fill="#141414" />
+                <text x="12" y="3.5">EGITO</text>
+              </g>
+
+              <!-- África do Sul Marker -->
+              <g class="country-pin" data-country="africa-do-sul" transform="translate(220, 485)">
+                <circle class="pin-halo" r="9" fill="none" stroke="#141414" stroke-width="0.7" opacity="0.3" />
+                <circle class="pin-outer" r="5.5" fill="none" stroke="#141414" stroke-width="0.8" opacity="0.5" />
+                <circle class="pin-dot" r="3" fill="#141414" />
+                <text x="-96" y="3.5">ÁFRICA DO SUL</text>
+              </g>
+
+              <!-- Madagascar Marker -->
+              <g class="country-pin" data-country="madagascar" transform="translate(422, 360)">
+                <circle class="pin-halo" r="9" fill="none" stroke="#141414" stroke-width="0.7" opacity="0.3" />
+                <circle class="pin-outer" r="5.5" fill="none" stroke="#141414" stroke-width="0.8" opacity="0.5" />
+                <circle class="pin-dot" r="3" fill="#141414" />
+                <text x="12" y="3.5">MADAGASCAR</text>
+              </g>
+
+
+            </svg>
+
+
+          </div>
+
+          <div class="country-preview-card" id="countryPreviewCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE EXPLORAÇÃO POR INTERESSES -->
+    <section class="interests-section" id="interesses">
+      <div class="container">
+        <div class="interests-header">
+          <span class="editorial-tag">Curadoria Temática</span>
+          <h2>Descubra através dos seus Interesses</h2>
+          <p>
+            Alavanque sua jornada a partir dos eixos que provocam sua imaginação. Da memória preservada em pedras ancestrais à vida em ecossistemas singulares.
+          </p>
+        </div>
+
+        <div class="interests-grid" id="interestsGrid"></div>
+      </div>
+    </section>
+
+    <!-- NARRATIVAS & PEQUENOS BLOCOS EDITORIAIS -->
+    <section class="editorial-narratives" id="ensaios">
+      <div class="container">
+        <div class="interests-header">
+          <span class="editorial-tag">Revista de Campo</span>
+          <h2>Ensaios &amp; Fragmentos Culturais</h2>
+          <p>
+            Pequenos registros em texto e imagem sobre os lugares, os saberes e as atmosferas que documentamos.
+          </p>
+        </div>
+
+        <div class="narratives-grid" id="narrativesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COUNTRY DOSSIER FULL READER MODAL -->
+  <div class="dossier-modal" id="dossierModal">
+    <div class="dossier-nav">
+      <div class="brand-logo">
+        <span class="brand-title" style="font-size: 1.2rem;">VELUNTU</span>
+        <span class="brand-subtitle">DOSSIÊ EDITORIAL DE CAMPO</span>
+      </div>
+
+      <button class="dossier-close-btn" onclick="closeDossierModal()">
+        <span>FECHAR DOSSIÊ</span> &times;
+      </button>
+    </div>
+
+    <div id="dossierModalContent"></div>
+  </div>
+
+  <!-- MINHA COLEÇÃO & MINHA JORNADA MODAL -->
+  <div class="journal-modal" id="journalModal">
+    <div class="journal-header">
+      <div class="brand-logo">
+        <span class="brand-title" style="font-size: 1.2rem;">VELUNTU</span>
+        <span class="brand-subtitle">MINHA COLEÇÃO &amp; JORNADA</span>
+      </div>
+
+      <nav class="journal-tabs-nav">
+        <button class="journal-tab-btn active" data-view="collection">
+          <span>Minha Coleção</span>
+          <span class="journal-badge-count collection-counter-badge">0</span>
+        </button>
+        <button class="journal-tab-btn" data-view="journey">
+          <span>Minha Jornada</span>
+          <span class="journal-badge-count journey-counter-badge">0</span>
+        </button>
+      </nav>
+
+      <button class="dossier-close-btn" onclick="closeJournalModal()">
+        <span>FECHAR</span> &times;
+      </button>
+    </div>
+
+    <div class="container journal-body">
+      <div id="journalCollectionView" class="journal-view-panel" style="display: block;">
+        <div id="collectionItemsContainer"></div>
+      </div>
+      <div id="journalJourneyView" class="journal-view-panel" style="display: none;">
+        <div id="journeyItemsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA INSTALLATION BANNER -->
+  <div class="pwa-install-banner" id="pwaInstallBanner">
+    <div class="pwa-install-header">
+      <div>
+        <span class="mono-meta" style="color: #A09D95;">APLICATIVO PWA VELUNTU</span>
+        <h4 class="pwa-install-title">Instalar na Tela Inicial</h4>
+      </div>
+      <button onclick="dismissPWABanner()" style="color: #888; font-size: 1.2rem;">&times;</button>
+    </div>
+    <p style="font-size: 0.85rem; color: #CCCCCC;">
+      Adicione a Veluntu ao seu dispositivo para leitura offline de dossiês e acesso ao seu Caderno de Viagem.
+    </p>
+    <div class="pwa-install-actions">
+      <button class="btn-editorial" style="padding: 0.6rem 1.2rem; font-size: 0.75rem;" onclick="installVeluntuPWA()">
+        Instalar PWA
+      </button>
+      <button class="btn-editorial-secondary" style="padding: 0.6rem 1.2rem; font-size: 0.75rem; color: #FFF; border-color: #444;" onclick="dismissPWABanner()">
+        Agora Não
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand">VELUNTU</span>
+          <p class="footer-desc">
+            Documentação cultural, narrativa e expedições sob medida pelo continente africano. Foco em África do Sul, Egito e Madagascar.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Foco de Atuação</h5>
+          <ul class="footer-links">
+            <li><a href="egito.html" class="footer-link">Egito (Vale do Nilo &amp; Siwa)</a></li>
+            <li><a href="africa-do-sul.html" class="footer-link">África do Sul (Fynbos &amp; Kruger)</a></li>
+            <li><a href="madagascar.html" class="footer-link">Madagascar (Baobás &amp; Índico)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Plataforma PWA</h5>
+          <ul class="footer-links">
+            <li><a href="colecao.html" class="footer-link">Minha Coleção &amp; Jornada</a></li>
+            <li><a href="mapa.html" class="footer-link">Laboratório Cartográfico</a></li>
+            <li><a href="#descubra" class="footer-link">O que combina com você?</a></li>
+            <li><a href="#interesses" class="footer-link">Caderno por Interesses</a></li>
+            <li><a href="javascript:void(0)" class="footer-link" onclick="installVeluntuPWA()">Modo Offline PWA</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELUNTU EXPERIÊNCIAS CULTURAIS • TODOS OS DIREITOS RESERVADOS</span>
+        <span>PALETA NEUTRA • ARQUITETURA PWA RESPONSIVA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/userJournal.js"></script>
+  <script src="js/affinityExplorer.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pwaManager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

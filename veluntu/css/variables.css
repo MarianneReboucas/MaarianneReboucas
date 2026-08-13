@@ -1,0 +1,46 @@
+/* VELUNTU - Design Tokens (Apenas Cores Neutras & Tipografia Editorial) */
+
+:root {
+  /* System Neutral Palette */
+  --bg-primary: #FAF9F6;       /* Soft Off-White / Alabaster */
+  --bg-secondary: #F3F0E9;     /* Warm Paper Beige */
+  --bg-tertiary: #EAE7DF;      /* Light Sand Gray */
+  --bg-dark: #121212;          /* Deep Graphite */
+  --bg-card: #FFFFFF;          /* Pure White */
+  --bg-overlay: rgba(18, 18, 18, 0.75);
+
+  --text-primary: #141414;     /* Near Black */
+  --text-secondary: #4A4843;   /* Deep Neutral Gray */
+  --text-muted: #7A7770;       /* Muted Slate */
+  --text-light: #F3F0E9;       /* Light Off-White */
+  --text-inverse: #FFFFFF;
+
+  --border-light: #E6E2D8;     /* Hairline Border */
+  --border-medium: #D0CCC0;    /* Card Border */
+  --border-dark: #2A2A2A;
+
+  --accent-neutral: #1E1E1E;   /* Matte Graphite Accent */
+  --accent-hover: #333333;
+  --accent-subtle: #EDEAE1;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 0.5rem;   /* 8px */
+  --space-sm: 1rem;     /* 16px */
+  --space-md: 1.5rem;   /* 24px */
+  --space-lg: 2.5rem;   /* 40px */
+  --space-xl: 4rem;     /* 64px */
+  --space-2xl: 7rem;    /* 112px */
+
+  /* Layout Boundaries */
+  --container-max: 1320px;
+  --header-height: 80px;
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
